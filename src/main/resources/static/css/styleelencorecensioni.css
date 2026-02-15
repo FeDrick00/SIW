@@ -1,0 +1,192 @@
+/* RESET BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fff3e6, #fdebd0);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* LAYOUT */
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  padding: 2rem 2.5rem;
+}
+
+/* HEADER */
+.card__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.card__header h1 {
+  font-size: 2rem;
+  color: #e67e22;
+  margin-bottom: 0.5rem;
+}
+
+.card__header p {
+  color: #777;
+}
+
+/* REVIEWS */
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* REVIEW CARD */
+.review {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  background: #fffaf5;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADER RECENSIONE */
+.review__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.review__author {
+  font-weight: 600;
+  color: #e67e22;
+}
+
+.review__date {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* RATING */
+.review__rating {
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  color: #444;
+}
+
+/* TESTO */
+.review__text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.6rem 1.3rem;
+  }
+
+  .card__header h1 {
+    font-size: 1.6rem;
+  }
+
+  .review__header {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
+/* BACK BUTTON */
+.back-container {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.back-button {
+  display: inline-block;
+  text-decoration: none;
+  color: #e67e22;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: #cf6d17;
+}
+
+/* AZIONI RECENSIONE */
+.review__actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  justify-content: flex-end;
+}
+
+/* STILE BASE BOTTONI */
+.review-btn,
+.review__actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ✏️ MODIFICA */
+.review-btn.edit {
+  background: #fdebd0;
+  color: #e67e22;
+}
+
+.review-btn.edit:hover {
+  background: #f8cfa0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+}
+
+/* 🗑️ CANCELLA */
+.review__actions .delete {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.review__actions .delete:hover {
+  background: #f5b7b1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(192, 57, 43, 0.25);
+}
+
+/* FORM INLINE */
+.review__actions form {
+  margin: 0;
+}

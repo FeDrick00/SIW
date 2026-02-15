@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Elenco Utenti Registrati</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/styleelencoutentiregistrati.css}">
+</head>
+
+<body>
+
+<h1>Elenco Utenti Registrati</h1>
+
+<!--Messaggio se non ci sono utenti-->
+<div class="no-users"
+     th:if="${listaCredenziali == null or #lists.isEmpty(listaCredenziali)}">
+    Nessun utente registrato.
+</div>
+
+<!-- Tabella -->
+<table th:if="${listaCredenziali != null and !#lists.isEmpty(listaCredenziali)}">
+
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Stato</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="credenziali : ${listaCredenziali}">
+            <td th:text="${credenziali.username}"></td>
+            <td th:text="${credenziali.utente.nome}"></td>
+            <td th:text="${credenziali.utente.cognome}"></td>
+            <td th:text="${credenziali.stato}"></td>
+            <td>
+    <form th:action="@{/admin/bannaUtente/{username}(username=${credenziali.username})}" 
+          method="post">
+        <button class="banna-button" type="submit"
+                th:if="${credenziali.stato.name() == 'ATTIVO'}">
+            Banna
+        </button>
+    </form>
+</td>
+        </tr>
+    </tbody>
+
+</table>
+    <div class="back-container">
+       <a th:href="@{/default}" class="back-button">BACK</a>
+    </div>
+
+</body>
+</html>

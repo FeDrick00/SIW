@@ -1,0 +1,171 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/*Sfondo*/
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("/images/sfondocucina.png");
+  background-size: cover;        /* riempie tutta la pagina */
+  background-position: center;   /* centra l'immagine */
+  background-repeat: no-repeat;  /* niente ripetizioni */
+  background-attachment: fixed;  /* effetto elegante allo scroll */
+  min-height: 100vh;
+}
+
+/*Sfondo*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  z-index: -1;
+}
+
+/* CONTAINER */
+.recipe-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.recipe-header h1 {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* INFO RAPIDE */
+.quick-info {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 15px;
+}
+
+.quick-info div strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.quick-info div p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* SEZIONI */
+section {
+  margin-top: 30px;
+}
+
+section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 6px;
+}
+
+section p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  white-space: pre-line; /* IMPORTANTISSIMO per andare a capo */
+}
+
+/* BACK */
+.back {
+  margin-top: 40px;
+}
+
+.back a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #111;
+}
+
+.back a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .recipe-header h1 {
+    font-size: 2rem;
+  }
+
+  .quick-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* AZIONI MODIFICA / CANCELLA */
+.recipe-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* MODIFICA */
+.action-btn.edit {
+  background: #eaeaea;
+  color: #222;
+}
+
+.action-btn.edit:hover {
+  background: #dcdcdc;
+}
+
+/* CANCELLA */
+.action-btn.delete {
+  background: #ff4d4f;
+  color: white;
+}
+
+.action-btn.delete:hover {
+  background: #e43c3f;
+  transform: scale(1.03);
+}
+
+/* RECENSIONE */
+.action-btn.recensione {
+  background: #FFFF00;
+  color: black;
+}
+
+.action-btn.recensione:hover {
+  background: #FFFF00;
+  transform: scale(1.03);
+}

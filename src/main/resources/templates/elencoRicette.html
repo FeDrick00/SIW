@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elenco Ricette</title>
+  <link th:href="@{/css/styleelencoricette.css}" rel="stylesheet">
+</head>
+<body>
+
+<main class="page">
+  <h1 class="title">Ricette</h1>
+
+  <section class="recipe-list">
+
+    <article class="recipe-card" th:each="ricetta : ${listaRicette}">
+    
+    <a class="review-star" th:href="@{/ricetta/{id}/recensione(id=${ricetta.id})}" title="Vedi recensioni">
+    ⭐
+    </a>
+    
+    <a th:href="@{/ricetta/{id}(id=${ricetta.id})}" class="recipe-link">
+    
+      
+      <img th:if="${ricetta.immagine != null}" th:src="@{/images/{img}(img=${ricetta.immagine})}" width="800"/>
+
+      <div class="recipe-title-overlay">
+        <h2 th:text="${ricetta.titolo}">Titolo Ricetta</h2>
+      </div>
+    </a>
+    
+    </article>
+
+  </section>
+
+  <div class="back-container">
+  <p sec:authorize="hasAnyAuthority('DEFAULT')">
+    <a href="#" th:href="@{/addRicetta}" class="back-button">NUOVA</a>
+  </p>
+    <a th:href="@{/default}" class="back-button">BACK</a>
+  </div>
+</main>
+
+</body>
+</html>

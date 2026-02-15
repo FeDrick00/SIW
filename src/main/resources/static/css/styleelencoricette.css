@@ -1,0 +1,177 @@
+/* RESET BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/*Sfondo*/
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("/images/sfondoaccessori.jpg");
+  background-size: cover;        /* riempie tutta la pagina */
+  background-position: center;   /* centra l'immagine */
+  background-repeat: no-repeat;  /* niente ripetizioni */
+  background-attachment: fixed;  /* effetto elegante allo scroll */
+  min-height: 100vh;
+}
+
+/*Sfondo*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  z-index: -1;
+}
+
+/* LAYOUT PAGINA */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* LISTA RICETTE */
+.recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.recipe-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #000;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* IMMAGINE */
+.recipe-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* OVERLAY SCURO IN BASSO */
+.recipe-title-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0)
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+}
+
+/* TITOLO */
+.recipe-title-overlay h2 {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* BOTTONE BACK */
+.back-container {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.back-button:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+.recipe-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recipe-card {
+  cursor: default;
+}
+
+.recipe-link {
+  cursor: pointer;
+}
+
+.recipe-link:hover .recipe-title-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+/* ⭐ STELLA RECENSIONI */
+.review-star {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 5;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: #ffd700;
+
+  transition: transform 0.25s ease,
+              background 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.review-star:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: scale(1.15) rotate(-8deg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}

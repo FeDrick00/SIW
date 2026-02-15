@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modifica Ricetta</title>
+  <link th:href="@{/css/stylericetta.css}" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card__header">
+        <h1>Modifica la ricetta</h1>
+        <p>Scegli quali campi modificare della ricetta.</p>
+      </header>
+      <form action="#" th:action="@{/editRicetta}" th:object="${ricetta}" method="POST" enctype="multipart/form-data">
+      <input type="hidden" th:field="*{id}" />
+        <div class="grid">
+          <div class="field">
+            <label for="titolo">Titolo *</label>
+            <input type="text" th:field="*{titolo}" required maxlength="120" />
+          </div>
+
+          <div class="field">
+            <label for="categoria">Categoria *</label>
+            <select th:field="*{categoria}" required>
+              <option value="" selected disabled>Scegli una categoria</option>
+              <option value="Antipasto">Antipasto</option>
+              <option value="Primo">Primo</option>
+              <option value="Secondo">Secondo</option>
+              <option value="Contorno">Contorno</option>
+              <option value="Dolce">Dolce</option>
+              <option value="Bevanda">Bevanda</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </div>
+
+          <div class="field field--full">
+            <label for="descrizione">Descrizione *</label>
+            <textarea th:field="*{descrizione}" required rows="3"></textarea>
+          </div>
+          
+          <div class="field field--full">
+            <label for="listaIngredienti">Lista degli ingredienti *</label>
+            <textarea th:field="*{listaIngredienti}" required rows="6"></textarea>
+          </div>
+          
+
+          <div class="field field--full">
+            <label for="procedimento">Procedimento *</label>
+            <textarea th:field="*{procedimento}" required rows="6"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="tempoDiPreparazione">Tempo di preparazione *</label>
+            <input th:field="*{tempoDiPreparazione}" type="text" required/>
+          </div>
+
+          <div class="field">
+            <label for="difficolta">Difficoltà *</label>
+            <select th:field="*{difficolta}" required>
+              <option value="" selected disabled>Scegli la difficoltà</option>
+              <option value="Facile">Facile</option>
+              <option value="Media">Media</option>
+              <option value="Difficile">Difficile</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="autoreRicetta">Autore ricetta </label>
+            <input th:field="*{autoreRicetta}" type="text" disabled/>
+             <input type="hidden" th:field="*{autoreRicetta}" />
+          </div>
+
+          <div class="field">
+            <label for="dataInserimento">Data inserimento </label>
+            <input th:field="*{dataInserimento}" type="date" disabled/>
+             <input type="hidden" th:field="*{DataInserimento}" />
+          </div>
+
+          <div class="field field--full">
+            <span>Scegli immagine</span>
+            <input type="file" name="file" accept="image/*"/>
+          </div>
+        </div>
+        
+        <div class="button">
+          <input type="submit" value="salva"/>
+        </div>
+        <div class="back-container">
+           <a th:href="@{/ricetta}" class="back-button">BACK</a>
+      </div>
+
+        <p class="note">I campi con * sono obbligatori.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

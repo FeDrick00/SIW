@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${ricetta.titolo}">Dettaglio Ricetta</title>
+  <link th:href="@{/css/stylericettadettaglio.css}" rel="stylesheet">
+</head>
+<body>
+
+<main class="recipe-page">
+
+  <!-- TITOLO -->
+  <header class="recipe-header">
+    <h1 th:text="${ricetta.titolo}">Titolo Ricetta</h1>
+
+    <div class="meta">
+      <span th:text="'👨‍🍳 ' + ${ricetta.autoreRicetta}">Autore</span>
+      <span th:text="'📅 ' + ${ricetta.dataInserimento}">Data</span>
+      <span th:text="'🍽️ ' + ${ricetta.categoria}">Categoria</span>
+    </div>
+  </header>
+  
+   <!-- AZIONI -->
+  <section class="recipe-actions" sec:authorize="isAuthenticated()"
+         th:if="${#authentication.name == ricetta.autoreRicetta 
+                 or #authorization.expression('hasAuthority(''ADMIN'')')}">
+                 
+    <a href="#" th:href="@{|/editRicetta/${ricetta.id}|}"
+       class="action-btn edit">
+      ✏️ Modifica
+    </a>
+
+    <form th:action="@{/deleteRicetta}"
+          method="post"
+          onsubmit="return confirm('Sei sicuro di voler cancellare questa ricetta?');">
+          <input type="hidden" name="id" th:value="${ricetta.id}"/>
+      <button type="submit" class="action-btn delete">
+        🗑️ Cancella
+      </button>
+    </form>
+  </section>
+  
+      <section class="recipe-actions" sec:authorize="isAuthenticated()"
+         th:if="${#authentication.name != ricetta.autoreRicetta
+         and !#authorization.expression('hasAuthority(''ADMIN'')')}">
+    
+     <a th:href="@{/addRecensione/{id}(id=${ricetta.id})}">
+      <button type="button" class="action-btn recensione">
+       ⭐ Recensione
+      </button>
+     </a>
+
+  </section>
+
+  <!-- INFO RAPIDE -->
+  <section class="quick-info">
+    <div>
+      <strong>⏱ Tempo</strong>
+      <p th:text="${ricetta.tempoDiPreparazione}">30 minuti</p>
+    </div>
+    <div>
+      <strong>🔥 Difficoltà</strong>
+      <p th:text="${ricetta.difficolta}">Media</p>
+    </div>
+  </section>
+
+  <!-- DESCRIZIONE -->
+  <section class="description">
+    <h2>Descrizione</h2>
+    <p th:text="${ricetta.descrizione}">
+      Descrizione della ricetta
+    </p>
+  </section>
+  
+  <!-- INGREDIENTI -->
+  <section class="ingridients">
+    <h2>Lista degli ingredienti</h2>
+    <p th:text="${ricetta.listaIngredienti}">
+      Lista degli ingredienti della ricetta
+    </p>
+  </section>
+
+
+  <!-- PROCEDIMENTO -->
+  <section class="procedure">
+    <h2>Procedimento</h2>
+    <p th:text="${ricetta.procedimento}">
+      Procedimento della ricetta
+    </p>
+  </section>
+
+  <!-- BACK -->
+  <div class="back">
+    <a th:href="@{/ricetta}">← Torna alle ricette</a>
+  </div>
+
+</main>
+
+</body>
+</html>

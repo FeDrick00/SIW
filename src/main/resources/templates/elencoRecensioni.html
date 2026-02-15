@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recensioni Ricette</title>
+  <link th:href="@{/css/styleelencorecensioni.css}" rel="stylesheet">
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+
+      <!-- HEADER -->
+      <div class="card__header">
+        <h1>Recensioni delle Ricette</h1>
+        <p>Scopri cosa ne pensano gli altri 🍽️</p>
+      </div>
+
+      <!-- MESSAGGIO SE NON CI SONO RECENSIONI -->
+      <p class="empty" th:if="${#lists.isEmpty(listaRecensioni)}">
+        Nessuna recensione disponibile 🍲
+      </p>
+
+      <!-- ELENCO RECENSIONI -->
+      <div class="reviews" th:if="${!#lists.isEmpty(listaRecensioni)}">
+
+        <!-- RECENSIONE SINGOLA -->
+        <div th:each="recensione : ${listaRecensioni}" class="review">
+
+          <div class="review__header">
+            <span class="review__author"
+                  th:text="${recensione.autoreRecensione}">
+              Mario Rossi
+            </span>
+
+            <span class="review__date"
+                  th:text="${recensione.dataRecensione}">
+              12/03/2026
+            </span>
+          </div>
+
+          <div class="review__rating">
+            Valutazione:
+            <span th:text="${recensione.valutazione}">5</span>/5 ⭐
+          </div>
+
+          <div class="review__text"
+               th:text="${recensione.testoRecensione}">
+            Ricetta fantastica! Facile da preparare e davvero saporita.
+          </div>
+          
+          <!-- AZIONI RECENSIONE -->
+          <div class="review__actions">
+
+            <!-- ✏️ MODIFICA -->
+            <a sec:authorize="isAuthenticated()" 
+               th:if="${#authentication.name == recensione.autoreRecensione}"
+               th:href="@{/editRecensione/{id}(id=${recensione.id})}"
+               class="review-btn edit">
+              ✏️ Modifica
+            </a>
+          
+
+            <form sec:authorize="isAuthenticated()"
+               th:if="${#authentication.name == recensione.autoreRecensione
+               or #authorization.expression('hasAuthority(''ADMIN'')')}"
+               th:action="@{/deleteRecensione}" method="post" onsubmit="return confirm('Vuoi davvero cancellare questa recensione?');">
+                <input type="hidden" name="id" th:value="${recensione.id}" />
+                  <button type="submit" class="btn delete">
+                     🗑️ Cancella
+                  </button>
+            </form>
+
+          </div>
+    
+        </div>
+      </div>
+      
+      <div class="back-container">
+           <a th:href="@{/ricetta}" class="back-button">BACK</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

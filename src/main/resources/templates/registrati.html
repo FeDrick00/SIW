@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <link th:href="@{/css/styleregistrazione.css}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="center">
+      <h1>Registrazione</h1>
+      <form th:action="@{/register}" method="post">
+        <div class="txt_field">
+          <span>Username</span>
+          <input name="username" type="text" required th:field="${credenziali.username}"/>
+        </div>
+        <div class="txt_field">
+          <span>Password</span>
+          <input name="password" type="password" required th:field="${credenziali.password}"/>
+        </div>
+           <div class="txt_field">
+          <span>Nome</span>
+          <input name="nome" type="text" required th:field="${utente.nome}"/>
+        </div>
+           <div class="txt_field">
+          <span>Cognome</span>
+          <input name="cognome" type="text" required th:field="${utente.cognome}"/>
+        </div>
+        <input type="submit" value="Registrati">
+      </form>
+    </div>
+  </body>
+</html>

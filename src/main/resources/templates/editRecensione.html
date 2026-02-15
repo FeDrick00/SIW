@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recensione Ricetta</title>
+  <link th:href="@{/css/stylerecensione.css}" rel="stylesheet">
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+
+      <!-- HEADER -->
+      <div class="card__header">
+        <h1>Recensione Ricetta</h1>
+        <p>Condividi la tua esperienza culinaria 🍝</p>
+      </div>
+
+      <!-- FORM -->
+      <form action="#" th:action="@{/editRecensione}" th:object="${recensione}" method="POST">
+
+        <div class="grid">
+        
+        <input type="hidden" th:field="*{id}"/>
+        <input type="hidden" name="ricettaId" th:value="${recensione.ricetta.id}" />
+
+          <!-- AUTORE -->
+          <div class="field">
+            <label for="autoreRecensione">Autore recensione</label>
+            <input th:field="*{autoreRecensione}" type="text" disabled/>
+            <input type="hidden" th:field="*{autoreRecensione}"/>
+          </div>
+
+          <!-- DATA -->
+          <div class="field">
+            <label for="dataRecensione">Data recensione</label>
+            <input th:field="*{dataRecensione}" type="date" disabled/>
+            <input type="hidden" th:field="*{dataRecensione}"/>
+          </div>
+
+          <!-- VALUTAZIONE -->
+          <div class="field">
+            <label for="valutazione">Valutazione</label>
+            <select th:field="*{valutazione}" required>
+              <option value="1">1 - Pessima</option>
+              <option value="2">2 - Mediocre</option>
+              <option value="3">3 - Buona</option>
+              <option value="4">4 - Ottima</option>
+              <option value="5">5 - Eccellente</option>
+            </select>
+          </div>
+
+          <!-- TESTO RECENSIONE -->
+          <div class="field field--full">
+            <label for="testoRecensione">Testo recensione</label>
+            <textarea
+              th:field="*{testoRecensione}"
+              rows="5"
+              required
+            ></textarea>
+            <span class="hint">Racconta cosa ti è piaciuto o cosa miglioreresti</span>
+          </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="button">
+          <input type="submit" value="Salva recensione" />
+        </div>
+        <div class="back-container">
+           <a th:href="@{/recensione}" class="back-button">BACK</a>
+      </div>
+
+      </form>
+
+      <!-- NOTE -->
+      <div class="note">
+        La tua recensione aiuterà altri utenti a scegliere la ricetta migliore 👩‍🍳
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

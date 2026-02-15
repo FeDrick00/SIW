@@ -1,0 +1,102 @@
+/* Reset di base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Barra superiore */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #ffffff; /* parte bianca */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Titolo del sito */
+header h1 {
+    font-family: 'Pacifico', cursive; /* font stiloso */
+    font-size: 36px;                  /* grandezza titolo */
+    background: linear-gradient(to right, #d92b2b, #ffffff, #009246); /* rosso - bianco - verde */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* fallback per altri browser */
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 0.5px 0.5px 0.5px rgba(0,0,0,0.2);
+}
+
+
+/* Menu a destra */
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-buttons a button {
+    background-color: #f4a261; /* colore caldo da cucina */
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-buttons a button:hover {
+    background-color: #e76f51;
+}
+
+/* Area principale sotto la barra */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px); /* altezza totale meno header */
+    text-align: center;
+    padding: 50px 20px;
+    background-image:url('https://static.vecteezy.com/ti/foto-gratuito/p2/2025505-spezie-in-scoop-su-uno-sfondo-di-legno-gratuito-foto.jpg');
+    background-size: cover; /* per sfondo a tutta pagina */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Titolo nella parte principale */
+.content h1 {
+    font-size: 60px;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+}
+
+/* Paragrafo descrizione */
+.content p {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+/* Bottone principale nella content */
+.content a button {
+    background-color: #f4a261;
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.content a button:hover {
+    background-color: #e76f51;
+}
